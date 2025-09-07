@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ادرس مع ريان — لوحة التوجيهي 2008</title>
+  <style>
+    /* ---- Reset & base ---- */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html,body { height:100%; }
+    body{
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(135deg,#0f172a 0%, #4f46e5 45%, #8b5cf6 100%);
+      color: #fff;
+      padding: 28px;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      letter-spacing: .2px;
+    }
+    .container{ max-width:1200px; margin:0 auto; }
+
+    /* ---- Header ---- */
+    .top {
+      display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:20px;
+    }
+    .brand {
+      display:flex; gap:14px; align-items:center;
+    }
+    .logo {
+      width:64px; height:64px; border-radius:14px;
+      background: linear-gradient(135deg,#06b6d4,#4f46e5);
+      display:flex; align-items:center; justify-content:center; font-weight:700; font-size:20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    h1 { font-size:26px; line-height:1; }
+    p.lead { opacity:.9; margin-top:6px; font-size:14px; }
+
+    /* ---- Login box ---- */
+    .login {
+      background: rgba(255,255,255,0.07); padding:10px 12px; border-radius:12px;
+      backdrop-filter: blur(6px); box-shadow: 0 8px 30px rgba(0,0,0,.35);
+      display:flex; gap:8px; align-items:center;
+    }
+    .login input {
+      padding:10px 12px; border-radius:10px; border:0; outline:0; width:220px;
+      background: rgba(255,255,255,0.12); color:#fff; font-size:15px;
+    }
+    .btn {
+      background: linear-gradient(90deg,#10b981,#06b6d4); border:0; color:#012; padding:10px 14px; border-radius:12px;
+      cursor:pointer; font-weight:700; box-shadow: 0 8px 24px rgba(2,6,23,.4);
+    }
+    .btn.secondary { background: linear-gradient(90deg,#6366f1,#8b5cf6); color:#fff; }
+
+    /* ---- Group join big button ---- */
+    .join {
+      display:block; margin:18px auto 28px auto; text-align:center; text-decoration:none;
+      width:100%; max-width:920px; padding:14px 18px; border-radius:14px; font-weight:800;
+      background: linear-gradient(90deg,#059669,#10b981); color:#042; box-shadow:0 18px 40px rgba(4,120,87,0.18);
+      transform-origin:center;
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+      100%{ transform: scale(1); }
+    }
+
+    /* ---- Cards grid ---- */
+    .grid { display:grid; gap:18px; grid-template-columns: repeat(auto-fill, minmax(300px,1fr)); }
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      border-radius:14px; padding:14px; box-shadow: 0 10px 30px rgba(2,6,23,.45); position:relative;
+      transition: transform .28s, box-shadow .28s;
+    }
+    .card:hover{ transform: translateY(-6px) scale(1.01); box-shadow: 0 20px 50px rgba(2,6,23,.6); }
+
+    .card-header { display:flex; align-items:center; gap:12px; margin-bottom:12px; }
+    .avatar {
+      width:56px; height:56px; border-radius:12px; display:flex; align-items:center; justify-content:center;
+      font-weight:800; font-size:18px; background:linear-gradient(135deg,#111827,#374151); box-shadow: inset 0 -6px 18px rgba(0,0,0,.35);
+    }
+    .name { font-size:18px; font-weight:800; }
+    .meta { font-size:12px; opacity:.85; margin-top:4px; }
+
+    /* ---- Task list ---- */
+    .tasks { margin-top:8px; display:flex; flex-direction:column; gap:8px; max-height:360px; overflow:auto; padding-right:6px; }
+    .task {
+      display:flex; justify-content:space-between; gap:10px; align-items:center;
+      background: rgba(0,0,0,0.15); padding:10px 12px; border-radius:10px; font-weight:600;
+    }
+    .task.done { text-decoration:line-through; opacity:.6; background: rgba(34,197,94,0.12); }
+    .task .left { display:flex; gap:8px; align-items:center; width:100%; }
+    .task .bullet { width:36px; height:36px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-weight:700; }
+    .task .text { flex:1; word-break:break-word; }
+
+    .task button.icon {
+      background:transparent; border:0; cursor:pointer; padding:8px; border-radius:8px; font-size:16px;
+    }
+
+    /* ---- Add area ---- */
+    .add-row { display:flex; gap:8px; margin-top:12px; align-items:center; }
+    .add-row input { flex:1; padding:10px 12px; border-radius:10px; border:0; outline:0; background: rgba(255,255,255,0.06); color:#fff; font-weight:700; }
+    .muted { opacity:.85; font-size:13px; margin-top:8px; }
+
+    /* ---- Footer small ---- */
+    .footer { margin-top:22px; text-align:center; opacity:.85; font-size:13px; }
+
+    /* scrollbar small */
+    .tasks::-webkit-scrollbar{ width:8px; }
+    .tasks::-webkit-scrollbar-thumb{ background: rgba(255,255,255,0.06); border-radius:8px; }
+
+    /* responsive tweaks */
+    @media (max-width:700px){
+      .top { flex-direction:column; align-items:flex-start; gap:12px; }
+      .login input { width:160px; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top">
+      <div class="brand">
+        <div class="logo">RY</div>
+        <div>
+          <h1>ادرس مع ريان ✨</h1>
+          <p class="lead">لوحة تشجيع ومتابعة — جيل 2008 السنة الثانية • كل واحد يكتب خطته ونشجع بعض</p>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:10px; align-items:flex-end;">
+        <div class="login" id="loginBox">
+          <input id="nameInput" placeholder="اكتب اسمك..." aria-label="اسمك" />
+          <button class="btn" id="enterBtn">دخول</button>
+        </div>
+
+        <div id="loggedAs" style="display:none; text-align:right;">
+          <div style="font-weight:800;" id="whoText"></div>
+          <div style="display:flex; gap:8px; margin-top:6px;">
+            <button class="btn secondary" id="logoutBtn">تبديل المستخدم</button>
+            <button class="btn" id="clearAllBtn" title="يحذف كل البيانات المحفوظة محلياً">مسح التخزين (محلي)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- big join button -->
+    <a class="join" id="joinGroup" href="https://t.me/+dgTQJ8IVQMU2MTlk" target="_blank" rel="noopener noreferrer">
+      للدخول لقروب التوجيهي جيل 2008 السنة الثانية لجميع الحقول الدراسية — اضغط للدخول 🔥
+    </a>
+
+    <!-- grid of user cards -->
+    <div id="grid" class="grid"></div>
+
+    <div class="footer">
+      <div>ملاحظة: هذه النسخة تحفظ البيانات على جهازك فقط (localStorage). للمزامنة بينكم يلزم تفعيل نسخة أونلاين (Firebase).</div>
+      <div style="margin-top:8px;">صنعت لك صفحة فخمة ومنظمة — خلها تمشي وجربها، إذا بدك أعمل لك نسخة Firebase أدمجها خلال 5 دقائق.</div>
+    </div>
+  </div>
+
+  <script>
+    /********* App logic (vanilla JS, single-file) *********/
+    (function(){
+      const STORAGE_KEY = 'study_with_riyan_users_v1';
+      let users = {}; // { name: [ {text, done, id, ts} ] }
+      let currentUser = null;
+
+      // elements
+      const nameInput = document.getElementById('nameInput');
+      const enterBtn = document.getElementById('enterBtn');
+      const grid = document.getElementById('grid');
+      const loginBox = document.getElementById('loginBox');
+      const loggedAs = document.getElementById('loggedAs');
+      const whoText = document.getElementById('whoText');
+      const logoutBtn = document.getElementById('logoutBtn');
+      const clearAllBtn = document.getElementById('clearAllBtn');
+
+      // load
+      function load(){
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          users = raw ? JSON.parse(raw) : {};
+        } catch(e){
+          console.error(e);
+          users = {};
+        }
+      }
+      function save(){
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(users));
+      }
+
+      // helpers
+      function uid(){ return Math.random().toString(36).slice(2,9); }
+      function timeNow(){ return new Date().toISOString(); }
+      function shortTime(iso){
+        const d = new Date(iso);
+        return d.toLocaleString();
+      }
+
+      // render whole grid
+      function render(){
+        grid.innerHTML = '';
+        const names = Object.keys(users);
+        if(names.length === 0){
+          grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:28px; opacity:.95; font-weight:800;">ما في أعضاء بعد — سجل باسمك وابدأ بخطة الدراسة ✨</div>';
+          return;
+        }
+        names.forEach(name=>{
+          const card = document.createElement('div');
+          card.className = 'card';
+          const avatarLetter = name.trim().charAt(0).toUpperCase() || '?';
+          const total = users[name].length;
+          const doneCount = users[name].filter(t=>t.done).length;
+          const last = users[name].slice(-1)[0];
+          const lastText = last ? 'آخر إضافة: ' + shortTime(last.ts) : '';
+
+          card.innerHTML = `
+            <div class="card-header">
+              <div class="avatar">${avatarLetter}</div>
+              <div style="flex:1;">
+                <div class="name">${escapeHtml(name)}</div>
+                <div class="meta">مهام: ${total} — مُنجز: ${doneCount} ${lastText ? ' • ' + lastText : ''}</div>
+              </div>
+            </div>
+
+            <div class="tasks" id="tasks-${escapeId(name)}"></div>
+
+            ${ (currentUser === name) ? `
+              <div class="add-row">
+                <input placeholder="اكتب شو رح تدرس..." id="input-${escapeId(name)}" />
+                <button class="btn" id="addbtn-${escapeId(name)}">أضف</button>
+              </div>
+            ` : `
+              <div class="muted">تقدر تشوف المهام وتدعم أصحابك — صاحب الحساب يقدر يضيف مهام.</div>
+            `}
+          `;
+
+          grid.appendChild(card);
+
+          // render tasks inside
+          const tasksDiv = document.getElementById('tasks-' + escapeId(name));
+          users[name].forEach((task, idx)=>{
+            const t = document.createElement('div');
+            t.className = 'task' + (task.done ? ' done' : '');
+            t.innerHTML = `
+              <div class="left">
+                <div class="bullet">${task.done ? '✓' : (idx+1)}</div>
+                <div class="text">${escapeHtml(task.text)}</div>
+              </div>
+              <div style="display:flex; gap:8px; align-items:center;">
+                <button class="icon" title="تبديل حالة" data-act="toggle" data-user="${escapeAttr(name)}" data-id="${task.id}">${task.done ? '❎' : '✅'}</button>
+                <button class="icon" title="حذف" data-act="delete" data-user="${escapeAttr(name)}" data-id="${task.id}">🗑️</button>
+              </div>
+            `;
+            tasksDiv.appendChild(t);
+          });
+
+          // add handlers for add button if currentUser
+          if(currentUser === name){
+            const addBtn = document.getElementById('addbtn-' + escapeId(name));
+            const input = document.getElementById('input-' + escapeId(name));
+            addBtn && addBtn.addEventListener('click', ()=>{
+              const v = (input.value || '').trim();
+              if(!v) return flash(input);
+              addTask(name, v);
+              input.value = '';
+            });
+            // allow enter key
+            input && input.addEventListener('keydown', (e)=>{
+              if(e.key === 'Enter'){ addBtn.click(); }
+            });
+          }
+        });
+
+        // attach toggle/delete handlers (delegation)
+        grid.querySelectorAll('button[data-act]').forEach(btn=>{
+          btn.onclick = ()=>{
+            const act = btn.getAttribute('data-act');
+            const u = btn.getAttribute('data-user');
+            const id = btn.getAttribute('data-id');
+            if(act === 'toggle') toggleTaskById(u, id);
+            if(act === 'delete') deleteTaskById(u, id);
+          };
+        });
+      }
+
+      // utilities to avoid XSS
+      function escapeHtml(s){
+        return String(s).replace(/[&<>"']/g, function(m){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]); });
+      }
+      function escapeAttr(s){ return escapeHtml(s).replace(/"/g,'&quot;'); }
+      function escapeId(s){ return encodeURIComponent(s).replace(/%/g,''); }
+
+      // small flash effect
+      function flash(el){
+        if(!el) return;
+        const orig = el.style.boxShadow;
+        el.style.boxShadow = '0 0 0 4px rgba(255,255,255,0.12)';
+        setTimeout(()=> el.style.boxShadow = orig, 600);
+      }
+
+      // data operations
+      function addUserIfMissing(name){
+        if(!users[name]) users[name] = [];
+      }
+      function addTask(name, text){
+        addUserIfMissing(name);
+        users[name].push({ text, done:false, id: uid(), ts: timeNow() });
+        save(); render();
+      }
+      function toggleTaskById(name, id){
+        if(!users[name]) return;
+        const t = users[name].find(x=>x.id === id);
+        if(!t) return;
+        t.done = !t.done;
+        // mark timestamp update
+        t.ts = timeNow();
+        save(); render();
+      }
+      function deleteTaskById(name, id){
+        if(!users[name]) return;
+        users[name] = users[name].filter(x=>x.id !== id);
+        save(); render();
+      }
+      function createUserAndLogin(name){
+        if(!name) return;
+        currentUser = name;
+        addUserIfMissing(name);
+        save();
+        updateLoginUI();
+        render();
+      }
+      function logout(){
+        currentUser = null;
+        updateLoginUI();
+        render();
+      }
+      function clearAll(){
+        if(confirm('هل أنت متأكد؟ سيتم حذف كل البيانات المحفوظة محلياً على هذا المتصفح.')) {
+          users = {}; save(); currentUser = null; updateLoginUI(); render();
+        }
+      }
+
+      // UI login flow
+      function updateLoginUI(){
+        if(currentUser){
+          loginBox.style.display = 'none';
+          loggedAs.style.display = 'block';
+          whoText.textContent = 'مسجل باسم: ' + currentUser;
+        } else {
+          loginBox.style.display = 'flex';
+          loggedAs.style.display = 'none';
+        }
+      }
+
+      // init
+      load();
+      render();
+      updateLoginUI();
+
+      // events
+      enterBtn.addEventListener('click', ()=>{
+        const v = (nameInput.value || '').trim();
+        if(!v){ flash(nameInput); return; }
+        createUserAndLogin(v);
+        nameInput.value = '';
+      });
+      nameInput.addEventListener('keydown', (e)=> { if(e.key === 'Enter') enterBtn.click(); });
+
+      logoutBtn.addEventListener('click', ()=> {
+        if(confirm('هل تريد تسجيل دخول باسم آخر؟')) logout();
+      });
+
+      clearAllBtn.addEventListener('click', clearAll);
+
+      // keyboard shortcut: press 'j' to focus join button (handy)
+      document.addEventListener('keydown', (e)=>{
+        if(e.key.toLowerCase() === 'j'){
+          document.getElementById('joinGroup').scrollIntoView({behavior:'smooth', block:'center'});
+        }
+      });
+
+      // small enhancement: sample demo data first time
+      if(Object.keys(users).length === 0){
+        // populate a tasteful starter sample (only first load)
+        users['ريان'] = [
+          { text: 'مراجعة فيزياء — فصول 1-3', done:false, id: uid(), ts: timeNow() },
+          { text: 'حل مسائل رياضيات (مجموعة أ)', done:false, id: uid(), ts: timeNow() },
+        ];
+        users['أحمد'] = [
+          { text: 'تلخيص لغة إنجليزية — unit 2', done:false, id: uid(), ts: timeNow() }
+        ];
+        save();
+        render();
+      }
+
+      // end IIFE
+    })();
+  </script>
+</body>
+</html>
